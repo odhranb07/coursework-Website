@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Member Details</title>
+</head>
+<body>
+    <h1>Member Details</h1>
+
+    <p><strong>ID:</strong> {{ member.id }}</p>
+    <p><strong>Name:</strong> {{ member.name }}</p>
+    <p><strong>Email:</strong> {{ member.email }}</p>
+    <p><strong>Phone:</strong> {{ member.phone }}</p>
+    <p><strong>Membership:</strong> {{ member.membership }}</p>
+    <p><strong>Joined On:</strong> {{ member.joined_on }}</p>
+    <br><br>
+<a href="/members/{{ member.id }}/bookings">View Bookings</a>
+    <a href="/members">Back to Members</a>
+</body>
+</html>

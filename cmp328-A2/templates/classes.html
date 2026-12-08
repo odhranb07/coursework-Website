@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gym Classes</title>
+</head>
+<body>
+    <h1>Gym Classes</h1>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Day</th>
+            <th>Start Time</th>
+            <th>Room</th>
+            <th>Capacity</th>
+            <th>Instructor</th>
+            <th>Level</th>
+        </tr>
+
+        {% for gym_class in classes %}
+        <tr>
+            <td>{{ gym_class.id }}</td>
+            <td>{{ gym_class.name }}</td>
+            <td>{{ gym_class.day }}</td>
+            <td>{{ gym_class.start_time }}</td>
+            <td>{{ gym_class.room }}</td>
+            <td>{{ gym_class.capacity }}</td>
+            <td>{{ gym_class.instructor }}</td>
+            <td>
+    <td>
+    {{ gym_class.level }}
+
+    <form action="/classes/{{ gym_class.id }}/level" method="POST">
+        <select name="level">
+            <option value="Beginner" {% if gym_class.level == "Beginner" %}selected{% endif %}>Beginner</option>
+            <option value="Intermediate" {% if gym_class.level == "Intermediate" %}selected{% endif %}>Intermediate</option>
+            <option value="Advanced" {% if gym_class.level == "Advanced" %}selected{% endif %}>Advanced</option>
+        </select>
+
+        <button type="submit">Update Level</button>
+    </form>
+</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/members">Back to Members</a>
+</body>
+</html>

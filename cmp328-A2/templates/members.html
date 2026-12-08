@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gym Members</title>
+</head>
+<body>
+    <h1>Gym Members</h1>
+    <a href="/classes">View Gym Classes</a>
+<br><br>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Membership</th>
+            <th>Joined On</th>
+            <th>Details</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+
+  
+{% for member in members %}
+<tr>
+    <td>{{ member.id }}</td>
+    <td>{{ member.name }}</td>
+    <td>{{ member.email }}</td>
+    <td>{{ member.phone }}</td>
+    <td>{{ member.membership }}</td>
+    <td>{{ member.joined_on }}</td>
+
+    <td>
+        <a href="/members/{{ member.id }}">View Details</a>
+    </td>
+
+    <td>
+        <a href="/members/{{ member.id }}/edit">Edit Member</a>
+    </td>
+
+    <td>
+        <form action="/members/{{ member.id }}/delete" method="POST">
+            <button type="submit">Delete Member</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+
+    </table>
+</body>
+</html>

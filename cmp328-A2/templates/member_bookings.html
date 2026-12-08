@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Member Bookings</title>
+</head>
+<body>
+    <h1>Bookings for {{ member.name }}</h1>
+
+    <table border="1">
+        <tr>
+            <th>Booking ID</th>
+            <th>Class ID</th>
+            <th>Class Date</th>
+            <th>Attended</th>
+        </tr>
+
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.id }}</td>
+            <td>{{ booking.class_id }}</td>
+            <td>{{ booking.class_date }}</td>
+            <td>{{ booking.attended }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/members/{{ member.id }}">Back to Member Details</a>
+</body>
+</html>

@@ -1,0 +1,691 @@
+{
+  "name": "Gym classes",
+  "description": "A gym's members, its weekly classes, and the members' bookings from mid-October to mid-November 2026. attended is empty for a class that has not happened yet.",
+  "as_of": "2026-11-05",
+  "tables": [
+    {
+      "name": "members",
+      "primary_key": "id",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "membership",
+          "type": "text",
+          "required": true,
+          "allowed": [
+            "Standard",
+            "Premium",
+            "Student"
+          ]
+        },
+        {
+          "name": "joined_on",
+          "type": "date",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "classes",
+      "primary_key": "id",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "instructor",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "day",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "start_time",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "room",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "capacity",
+          "type": "integer",
+          "required": true,
+          "check": "capacity > 0"
+        }
+      ]
+    },
+    {
+      "name": "bookings",
+      "primary_key": "id",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "member_id",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "class_id",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "class_date",
+          "type": "date",
+          "required": true
+        },
+        {
+          "name": "attended",
+          "type": "boolean",
+          "note": "null for a class that has not happened yet"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "column": "member_id",
+          "references": "members"
+        },
+        {
+          "column": "class_id",
+          "references": "classes"
+        }
+      ]
+    }
+  ],
+  "data": {
+    "members": [
+      {
+        "id": 1,
+        "name": "Omar Silva",
+        "email": "omar.silva@example.com",
+        "phone": "05147236",
+        "membership": "Premium",
+        "joined_on": "2026-05-05"
+      },
+      {
+        "id": 2,
+        "name": "Lucas Mensah",
+        "email": "lucas.mensah@example.com",
+        "phone": "06713425",
+        "membership": "Student",
+        "joined_on": "2026-01-23"
+      },
+      {
+        "id": 3,
+        "name": "Priya Garcia",
+        "email": "priya.garcia@example.com",
+        "phone": "07321546",
+        "membership": "Premium",
+        "joined_on": "2026-03-18"
+      },
+      {
+        "id": 4,
+        "name": "Erin Doyle",
+        "email": "erin.doyle@example.com",
+        "phone": "03152476",
+        "membership": "Student",
+        "joined_on": "2026-02-05"
+      },
+      {
+        "id": 5,
+        "name": "Lily Liu",
+        "email": "lily.liu@example.com",
+        "phone": "06142537",
+        "membership": "Standard",
+        "joined_on": "2025-11-14"
+      },
+      {
+        "id": 6,
+        "name": "Harry Shah",
+        "email": "harry.shah@example.com",
+        "phone": "05624137",
+        "membership": "Standard",
+        "joined_on": "2026-04-12"
+      },
+      {
+        "id": 7,
+        "name": "Yusuf Reid",
+        "email": "yusuf.reid@example.com",
+        "phone": "06752143",
+        "membership": "Premium",
+        "joined_on": "2026-07-01"
+      },
+      {
+        "id": 8,
+        "name": "Megan Mensah",
+        "email": "megan.mensah@example.com",
+        "phone": "05173264",
+        "membership": "Student",
+        "joined_on": "2025-11-06"
+      },
+      {
+        "id": 9,
+        "name": "Ava Taylor",
+        "email": "ava.taylor@example.com",
+        "phone": "07534162",
+        "membership": "Premium",
+        "joined_on": "2026-07-15"
+      },
+      {
+        "id": 10,
+        "name": "Megan Walsh",
+        "email": "megan.walsh@example.com",
+        "phone": "05127346",
+        "membership": "Student",
+        "joined_on": "2025-11-07"
+      },
+      {
+        "id": 11,
+        "name": "Grace Byrne",
+        "email": "grace.byrne@example.com",
+        "phone": "05164237",
+        "membership": "Standard",
+        "joined_on": "2026-02-06"
+      },
+      {
+        "id": 12,
+        "name": "Samuel Brown",
+        "email": "samuel.brown@example.com",
+        "phone": "06142573",
+        "membership": "Premium",
+        "joined_on": "2026-05-17"
+      },
+      {
+        "id": 13,
+        "name": "Zara Kowalski",
+        "email": "zara.kowalski@example.com",
+        "phone": "02713456",
+        "membership": "Standard",
+        "joined_on": "2026-07-07"
+      },
+      {
+        "id": 14,
+        "name": "Yusuf Foster",
+        "email": "yusuf.foster@example.com",
+        "phone": "05423761",
+        "membership": "Premium",
+        "joined_on": "2026-06-07"
+      },
+      {
+        "id": 15,
+        "name": "Priya Bell",
+        "email": "priya.bell@example.com",
+        "phone": "06243751",
+        "membership": "Standard",
+        "joined_on": "2026-07-23"
+      },
+      {
+        "id": 16,
+        "name": "Jack Hassan",
+        "email": "jack.hassan@example.com",
+        "phone": "07132456",
+        "membership": "Standard",
+        "joined_on": "2026-06-17"
+      },
+      {
+        "id": 17,
+        "name": "Chloe Byrne",
+        "email": "chloe.byrne@example.com",
+        "phone": "03714265",
+        "membership": "Standard",
+        "joined_on": "2025-07-01"
+      },
+      {
+        "id": 18,
+        "name": "Jack Ali",
+        "email": "jack.ali@example.com",
+        "phone": "06432157",
+        "membership": "Standard",
+        "joined_on": "2025-10-18"
+      },
+      {
+        "id": 19,
+        "name": "Jack Murphy",
+        "email": "jack.murphy@example.com",
+        "phone": "04215367",
+        "membership": "Standard",
+        "joined_on": "2026-05-16"
+      },
+      {
+        "id": 20,
+        "name": "Megan Nguyen",
+        "email": "megan.nguyen@example.com",
+        "phone": "06512347",
+        "membership": "Standard",
+        "joined_on": "2026-06-22"
+      }
+    ],
+    "classes": [
+      {
+        "id": 1,
+        "name": "Spin",
+        "instructor": "Ruth Adeyemi",
+        "day": "Tuesday",
+        "start_time": "17:30",
+        "room": "Studio 1",
+        "capacity": 20
+      },
+      {
+        "id": 2,
+        "name": "Yoga",
+        "instructor": "Ben Ortiz",
+        "day": "Tuesday",
+        "start_time": "07:00",
+        "room": "Studio 2",
+        "capacity": 16
+      },
+      {
+        "id": 3,
+        "name": "Pilates",
+        "instructor": "Dev Kapoor",
+        "day": "Saturday",
+        "start_time": "07:00",
+        "room": "Studio 2",
+        "capacity": 14
+      },
+      {
+        "id": 4,
+        "name": "HIIT",
+        "instructor": "Maya Collins",
+        "day": "Wednesday",
+        "start_time": "17:30",
+        "room": "Studio 1",
+        "capacity": 18
+      },
+      {
+        "id": 5,
+        "name": "Boxercise",
+        "instructor": "Ben Ortiz",
+        "day": "Tuesday",
+        "start_time": "07:00",
+        "room": "Main hall",
+        "capacity": 24
+      },
+      {
+        "id": 6,
+        "name": "Zumba",
+        "instructor": "Maya Collins",
+        "day": "Monday",
+        "start_time": "07:00",
+        "room": "Main hall",
+        "capacity": 30
+      },
+      {
+        "id": 7,
+        "name": "Circuit training",
+        "instructor": "Maya Collins",
+        "day": "Monday",
+        "start_time": "07:00",
+        "room": "Main hall",
+        "capacity": 20
+      },
+      {
+        "id": 8,
+        "name": "Aqua aerobics",
+        "instructor": "Sara Lindqvist",
+        "day": "Wednesday",
+        "start_time": "12:30",
+        "room": "Pool",
+        "capacity": 15
+      },
+      {
+        "id": 9,
+        "name": "Strength basics",
+        "instructor": "Ben Ortiz",
+        "day": "Saturday",
+        "start_time": "12:30",
+        "room": "Weights room",
+        "capacity": 10
+      },
+      {
+        "id": 10,
+        "name": "Stretch and relax",
+        "instructor": "Ruth Adeyemi",
+        "day": "Saturday",
+        "start_time": "07:00",
+        "room": "Studio 2",
+        "capacity": 16
+      }
+    ],
+    "bookings": [
+      {
+        "id": 1,
+        "member_id": 1,
+        "class_id": 10,
+        "class_date": "2026-10-21",
+        "attended": false
+      },
+      {
+        "id": 2,
+        "member_id": 1,
+        "class_id": 1,
+        "class_date": "2026-10-12",
+        "attended": true
+      },
+      {
+        "id": 3,
+        "member_id": 1,
+        "class_id": 4,
+        "class_date": "2026-10-19",
+        "attended": true
+      },
+      {
+        "id": 4,
+        "member_id": 2,
+        "class_id": 1,
+        "class_date": "2026-11-16",
+        "attended": null
+      },
+      {
+        "id": 5,
+        "member_id": 2,
+        "class_id": 5,
+        "class_date": "2026-10-14",
+        "attended": false
+      },
+      {
+        "id": 6,
+        "member_id": 2,
+        "class_id": 8,
+        "class_date": "2026-11-06",
+        "attended": null
+      },
+      {
+        "id": 7,
+        "member_id": 3,
+        "class_id": 3,
+        "class_date": "2026-10-17",
+        "attended": true
+      },
+      {
+        "id": 8,
+        "member_id": 3,
+        "class_id": 8,
+        "class_date": "2026-11-01",
+        "attended": false
+      },
+      {
+        "id": 9,
+        "member_id": 3,
+        "class_id": 4,
+        "class_date": "2026-10-13",
+        "attended": true
+      },
+      {
+        "id": 10,
+        "member_id": 4,
+        "class_id": 9,
+        "class_date": "2026-11-06",
+        "attended": null
+      },
+      {
+        "id": 11,
+        "member_id": 5,
+        "class_id": 9,
+        "class_date": "2026-11-02",
+        "attended": true
+      },
+      {
+        "id": 12,
+        "member_id": 5,
+        "class_id": 6,
+        "class_date": "2026-11-07",
+        "attended": null
+      },
+      {
+        "id": 13,
+        "member_id": 5,
+        "class_id": 3,
+        "class_date": "2026-10-13",
+        "attended": true
+      },
+      {
+        "id": 14,
+        "member_id": 6,
+        "class_id": 1,
+        "class_date": "2026-10-28",
+        "attended": true
+      },
+      {
+        "id": 15,
+        "member_id": 7,
+        "class_id": 3,
+        "class_date": "2026-10-18",
+        "attended": true
+      },
+      {
+        "id": 16,
+        "member_id": 8,
+        "class_id": 9,
+        "class_date": "2026-10-14",
+        "attended": false
+      },
+      {
+        "id": 17,
+        "member_id": 9,
+        "class_id": 8,
+        "class_date": "2026-10-16",
+        "attended": true
+      },
+      {
+        "id": 18,
+        "member_id": 10,
+        "class_id": 4,
+        "class_date": "2026-11-08",
+        "attended": null
+      },
+      {
+        "id": 19,
+        "member_id": 10,
+        "class_id": 6,
+        "class_date": "2026-10-29",
+        "attended": true
+      },
+      {
+        "id": 20,
+        "member_id": 10,
+        "class_id": 5,
+        "class_date": "2026-10-12",
+        "attended": true
+      },
+      {
+        "id": 21,
+        "member_id": 11,
+        "class_id": 7,
+        "class_date": "2026-11-13",
+        "attended": null
+      },
+      {
+        "id": 22,
+        "member_id": 11,
+        "class_id": 3,
+        "class_date": "2026-10-17",
+        "attended": true
+      },
+      {
+        "id": 23,
+        "member_id": 11,
+        "class_id": 2,
+        "class_date": "2026-10-18",
+        "attended": true
+      },
+      {
+        "id": 24,
+        "member_id": 12,
+        "class_id": 2,
+        "class_date": "2026-10-25",
+        "attended": true
+      },
+      {
+        "id": 25,
+        "member_id": 13,
+        "class_id": 8,
+        "class_date": "2026-11-05",
+        "attended": null
+      },
+      {
+        "id": 26,
+        "member_id": 13,
+        "class_id": 10,
+        "class_date": "2026-10-25",
+        "attended": true
+      },
+      {
+        "id": 27,
+        "member_id": 13,
+        "class_id": 5,
+        "class_date": "2026-10-25",
+        "attended": true
+      },
+      {
+        "id": 28,
+        "member_id": 13,
+        "class_id": 9,
+        "class_date": "2026-11-08",
+        "attended": null
+      },
+      {
+        "id": 29,
+        "member_id": 14,
+        "class_id": 9,
+        "class_date": "2026-11-07",
+        "attended": null
+      },
+      {
+        "id": 30,
+        "member_id": 14,
+        "class_id": 1,
+        "class_date": "2026-11-14",
+        "attended": null
+      },
+      {
+        "id": 31,
+        "member_id": 14,
+        "class_id": 10,
+        "class_date": "2026-10-23",
+        "attended": false
+      },
+      {
+        "id": 32,
+        "member_id": 15,
+        "class_id": 8,
+        "class_date": "2026-10-19",
+        "attended": true
+      },
+      {
+        "id": 33,
+        "member_id": 15,
+        "class_id": 6,
+        "class_date": "2026-10-30",
+        "attended": true
+      },
+      {
+        "id": 34,
+        "member_id": 15,
+        "class_id": 1,
+        "class_date": "2026-11-04",
+        "attended": true
+      },
+      {
+        "id": 35,
+        "member_id": 15,
+        "class_id": 5,
+        "class_date": "2026-11-07",
+        "attended": null
+      },
+      {
+        "id": 36,
+        "member_id": 18,
+        "class_id": 4,
+        "class_date": "2026-11-09",
+        "attended": null
+      },
+      {
+        "id": 37,
+        "member_id": 18,
+        "class_id": 1,
+        "class_date": "2026-10-15",
+        "attended": true
+      },
+      {
+        "id": 38,
+        "member_id": 19,
+        "class_id": 8,
+        "class_date": "2026-10-12",
+        "attended": true
+      },
+      {
+        "id": 39,
+        "member_id": 19,
+        "class_id": 4,
+        "class_date": "2026-11-04",
+        "attended": true
+      },
+      {
+        "id": 40,
+        "member_id": 19,
+        "class_id": 2,
+        "class_date": "2026-10-16",
+        "attended": true
+      },
+      {
+        "id": 41,
+        "member_id": 20,
+        "class_id": 4,
+        "class_date": "2026-11-06",
+        "attended": null
+      },
+      {
+        "id": 42,
+        "member_id": 20,
+        "class_id": 2,
+        "class_date": "2026-11-10",
+        "attended": null
+      },
+      {
+        "id": 43,
+        "member_id": 20,
+        "class_id": 6,
+        "class_date": "2026-10-20",
+        "attended": true
+      }
+    ]
+  }
+}

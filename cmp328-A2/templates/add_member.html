@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Gym Member</title>
+</head>
+<body>
+    <h1>Add New Member</h1>
+
+    <form action="/members/add" method="POST">
+
+        <label>Name:</label>
+        <input type="text" name="name" required>
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+        <br><br>
+
+        <label>Phone:</label>
+        <input type="text" name="phone" required>
+        <br><br>
+
+        <label>Membership Type:</label>
+        <input type="text" name="membership_type" required>
+        <br><br>
+
+        <label>Joined On:</label>
+        <input type="date" name="joined_on" required>
+        <br><br>
+
+        <button type="submit">Add Member</button>
+
+    </form>
+</body>
+</html>
